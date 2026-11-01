@@ -169,7 +169,9 @@
             scroll-snap-type:x mandatory;scroll-behavior:smooth;
             scrollbar-width:none;-ms-overflow-style:none}
   .grid-app::-webkit-scrollbar{display:none}
-  .grid-app > *{scroll-snap-align:start}
+  /* Blok blok: masaüstünde yalnız her üçlünün ilk kartına yapışır */
+  .grid-app > *:nth-child(3n+1){scroll-snap-align:start}
+  .kart-bos{visibility:hidden}
   .serit-ok{position:absolute;top:150px;transform:translateY(-50%);z-index:5;
             width:46px;height:46px;padding:0;border:1px solid var(--line);background:#fff;
             color:var(--ink);font-family:Inter,sans-serif;font-size:26px;line-height:1;
@@ -251,6 +253,8 @@
     section{padding:44px 0}
     .hero{padding:52px 0 46px}
     .grid-app{grid-auto-columns:100%}
+    .grid-app > *{scroll-snap-align:start}
+    .kart-bos{display:none}
     .serit-ok{display:none}
     .akordeon summary{gap:18px;padding:24px 0}
     .akordeon .ak-no{font-size:44px;width:62px}
@@ -614,7 +618,7 @@
   });
   if (location.hash) bolumuAc(location.hash);
 
-  // Uygulama şeridi: oklarla bir kart kaydır, uçlarda oku söndür
+  // Uygulama şeridi: oklar üçer kartlık blok kaydırır (1-2-3 → 4-5-6), uçlarda ok söner
   const serit = document.getElementById('app-serit');
   const okSol = document.getElementById('serit-sol');
   const okSag = document.getElementById('serit-sag');
@@ -627,14 +631,36 @@
       return kart.getBoundingClientRect().width + bosluk;
     }
 
+    // Son blok eksikse görünmez kartla tamamlanır; yoksa son sayfa 9-10-11 gibi kayık açılır.
+    const kartSayisi = serit.children.length;
+    for (let i = kartSayisi; i % 3 !== 0; i++) {
+      const bos = document.createElement('span');
+      bos.className = 'kart kart-bos';
+      bos.setAttribute('aria-hidden', 'true');
+      serit.appendChild(bos);
+    }
+
+    // Ekrana kaç kart sığıyorsa o kadar (masaüstü 3, telefon 1)
+    function blokAdimi() {
+      const adim = kartAdimi();
+      const sigan = Math.max(1, Math.round((serit.clientWidth + 26) / adim));
+      return adim * sigan;
+    }
+
+    function blogaGit(yon) {
+      const blok = blokAdimi();
+      const simdiki = Math.round(serit.scrollLeft / blok);
+      serit.scrollTo({ left: (simdiki + yon) * blok, behavior: 'smooth' });
+    }
+
     function oklariTazele() {
       const kalan = serit.scrollWidth - serit.clientWidth;
       okSol.disabled = serit.scrollLeft <= 2;
       okSag.disabled = serit.scrollLeft >= kalan - 2;
     }
 
-    okSol.addEventListener('click', () => serit.scrollBy({ left: -kartAdimi(), behavior: 'smooth' }));
-    okSag.addEventListener('click', () => serit.scrollBy({ left:  kartAdimi(), behavior: 'smooth' }));
+    okSol.addEventListener('click', () => blogaGit(-1));
+    okSag.addEventListener('click', () => blogaGit(1));
     serit.addEventListener('scroll', oklariTazele, { passive: true });
     window.addEventListener('resize', oklariTazele);
     oklariTazele();
