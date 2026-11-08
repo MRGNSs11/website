@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title id="page-title" data-en="Voice Recorder — Part 11 · Weekly Flutter Apps">Ses Kaydedici — Part 11 · Her Hafta 1 Uygulama</title>
-<meta name="description" content="Part 11 vaka incelemesi: ekran kapalıyken de kaydeden, dalgasını kayıt sırasında saklayan tek düğmeli bir ses kaydedici. Kotlin ön plan servisi, internet izni yok.">
+<meta name="description" content="Part 11 vaka incelemesi: ekran kapalıyken de kaydeden bir ses kaydedici. Kotlin ön plan servisi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -172,10 +172,10 @@
 <header class="hero"><div class="wrap">
   <div class="eyebrow" data-en="Part 11 · Weekly Flutter Apps">Part 11 · Her Hafta 1 Uygulama</div>
   <h1>Ses Kaydedici</h1>
-  <p class="lede" data-en="A one-button voice recorder with no internet. While you record, the sound trembles as a single white line over a drifting purple cloud. It keeps recording with the screen off. Tap the waveform to jump anywhere in a recording.">
-    Tek düğmeli, internetsiz bir ses kaydedici. Kaydederken ses, akan mor bir
+  <p class="lede" data-en="While you record, the sound trembles as a single white line over a drifting purple cloud. It keeps recording with the screen off. Play at any speed and jump to any moment.">
+    Kaydederken ses, akan mor bir
     bulutun üstünde tek bir beyaz çizgi olarak titriyor. Ekran kapalıyken de
-    kayıt sürüyor. Dinlerken dalgaya dokunup istediğin yere atlıyorsun.
+    kayıt sürüyor. Dinlerken istediğin hızda, istediğin ana atlıyorsun.
   </p>
   <div class="hero-meta">
     <span class="chip">Flutter · Dart</span>
@@ -252,7 +252,7 @@
     tipinde bir ön plan servisi varsa izin veriyor. Kayıt paketi bu servisi
     kurmuyor; onu Kotlin'de kendim yazdım. Servis "Kaydediliyor" bildirimini
     tutuyor; bildirimdeki Durdur düğmesi kanal üzerinden Dart'taki kaydı
-    bitiriyor. Telefon gelince mikrofon duraklıyor, ekran da "Duraklatıldı"ya
+    bitiriyor. Telefon araması gelince mikrofon duraklıyor, ekran da "Duraklatıldı"ya
     geçiyor.
   </p>
 
@@ -309,7 +309,7 @@
   <div class="stats">
     <div class="stat"><u>80</u><i data-en="Tests">Test</i></div>
     <div class="stat"><u>5</u><i data-en="Android permissions">Android izni</i></div>
-    <div class="stat"><u>0</u><i data-en="Internet permission">İnternet izni</i></div>
+    <div class="stat"><u>6</u><i data-en="Test files">Test dosyası</i></div>
     <div class="stat"><u>0</u><i data-en="Analyzer warnings">Analiz uyarısı</i></div>
   </div>
 
@@ -336,7 +336,7 @@
   <p data-en="Before the throwaway app I read the recording package's Android code. Two things the docs don't mention came out: Opus recording needs Android 10 (I raised the minimum version), and when a call comes in the recording pauses rather than carrying on. I made the second one visible as &quot;Paused&quot; on screen; without knowing it, the user would think the recording was still running.">
     Deneme uygulamasından önce kayıt paketinin Android kodunu okudum. Belgede
     yazmayan iki şey çıktı: Opus kaydı Android 10 ister (en düşük sürümü
-    yükselttim) ve telefon gelince kayıt kendiliğinden devam etmez, duraklar.
+    yükselttim) ve telefon araması gelince kayıt kendiliğinden devam etmez, duraklar.
     İkincisini ekrana "Duraklatıldı" olarak yansıttım; bilmeseydim kullanıcı kaydın
     sürdüğünü sanardı.
   </p>
@@ -358,8 +358,8 @@
       <div class="ad">Part 10 · Notlar</div>
     </a>
     <span class="gez pasif sag">
-      <div class="yon" data-en="Next app →">Sonraki uygulama →</div>
-      <div class="ad" data-en="Part 12 · On the way">Part 12 · Yolda</div>
+      <div class="yon" data-en="Series">Seri</div>
+      <div class="ad" data-en="Ends here for now">Şimdilik burada bitiyor</div>
     </span>
   </div>
 </div></section>
